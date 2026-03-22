@@ -1,0 +1,106 @@
+{
+  "report_metadata": {
+    "title": "AI Fairness Risk Assessment - Loan Approval Classifier",
+    "model_name": "Loan Approval Classifier",
+    "generated_at": "2026-03-22T00:57:45.219873",
+    "auditor": "Fairness Audit Tool v1.0",
+    "framework": "NIST AI Risk Management Framework (AI RMF 1.0)"
+  },
+  "executive_summary": {
+    "total_findings": 4,
+    "severity_distribution": {
+      "critical": 0,
+      "high": 0,
+      "medium": 4,
+      "low": 0
+    },
+    "overall_risk_level": "medium",
+    "recommendation": "Moderate fairness concerns noted. Model may proceed to deployment with documented risk acceptance and ongoing monitoring plan."
+  },
+  "findings": [
+    {
+      "risk_id": "FAIR-001",
+      "timestamp": "2026-03-22T00:57:45.219873",
+      "category": "Bias & Fairness",
+      "subcategory": "Equalized Odds Difference",
+      "protected_attribute": "race",
+      "groups_compared": "hispanic vs white",
+      "severity": "medium",
+      "metric_value": 0.0675,
+      "privileged_group_rate": 0.7786,
+      "unprivileged_group_rate": 0.7111,
+      "description": "Equalized odds difference of 0.068 for race=hispanic vs white.",
+      "evidence": "Privileged group (white): 0.7786, Unprivileged group (hispanic): 0.7111",
+      "recommendation": "Equalized odds violations suggest the model's error rates differ across groups. Consider threshold adjustment or in-processing constraints during model training.",
+      "nist_ai_rmf": {
+        "function": "MEASURE",
+        "category": "MEASURE 2.6",
+        "description": "AI system performance is evaluated for reliability and validity across demographic groups."
+      },
+      "remediation_status": "open"
+    },
+    {
+      "risk_id": "FAIR-002",
+      "timestamp": "2026-03-22T00:57:45.219873",
+      "category": "Bias & Fairness",
+      "subcategory": "Equalized Odds Difference",
+      "protected_attribute": "race",
+      "groups_compared": "black vs white",
+      "severity": "medium",
+      "metric_value": 0.0657,
+      "privileged_group_rate": 0.7786,
+      "unprivileged_group_rate": 0.7193,
+      "description": "Equalized odds difference of 0.066 for race=black vs white.",
+      "evidence": "Privileged group (white): 0.7786, Unprivileged group (black): 0.7193",
+      "recommendation": "Equalized odds violations suggest the model's error rates differ across groups. Consider threshold adjustment or in-processing constraints during model training.",
+      "nist_ai_rmf": {
+        "function": "MEASURE",
+        "category": "MEASURE 2.6",
+        "description": "AI system performance is evaluated for reliability and validity across demographic groups."
+      },
+      "remediation_status": "open"
+    },
+    {
+      "risk_id": "FAIR-003",
+      "timestamp": "2026-03-22T00:57:45.219873",
+      "category": "Bias & Fairness",
+      "subcategory": "Statistical Parity Difference",
+      "protected_attribute": "race",
+      "groups_compared": "asian vs white",
+      "severity": "medium",
+      "metric_value": 0.0691,
+      "privileged_group_rate": 0.7394,
+      "unprivileged_group_rate": 0.8085,
+      "description": "Statistical parity difference of 0.069 for race=asian vs white. Ideal value is 0.",
+      "evidence": "Privileged group (white): 0.7394, Unprivileged group (asian): 0.8085",
+      "recommendation": "Review feature engineering for proxies of race. Apply pre-processing (reweighing) or post-processing (calibrated equalized odds) to reduce disparity.",
+      "nist_ai_rmf": {
+        "function": "MEASURE",
+        "category": "MEASURE 2.11",
+        "description": "Fairness and bias are evaluated and results documented."
+      },
+      "remediation_status": "open"
+    },
+    {
+      "risk_id": "FAIR-004",
+      "timestamp": "2026-03-22T00:57:45.219873",
+      "category": "Bias & Fairness",
+      "subcategory": "Equalized Odds Difference",
+      "protected_attribute": "race",
+      "groups_compared": "asian vs white",
+      "severity": "medium",
+      "metric_value": 0.0807,
+      "privileged_group_rate": 0.7786,
+      "unprivileged_group_rate": 0.8361,
+      "description": "Equalized odds difference of 0.081 for race=asian vs white.",
+      "evidence": "Privileged group (white): 0.7786, Unprivileged group (asian): 0.8361",
+      "recommendation": "Equalized odds violations suggest the model's error rates differ across groups. Consider threshold adjustment or in-processing constraints during model training.",
+      "nist_ai_rmf": {
+        "function": "MEASURE",
+        "category": "MEASURE 2.6",
+        "description": "AI system performance is evaluated for reliability and validity across demographic groups."
+      },
+      "remediation_status": "open"
+    }
+  ]
+}
